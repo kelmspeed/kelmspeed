@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 BG_RGB = (13, 17, 23)
 RAW_IMAGE_PATH = (
     r"C:\Users\57962\.gemini\antigravity\brain\714ba006-aef9-460f-8d24-802b2a96320f"
-    r"\cresta_raw_1797240630143.jpg"
+    r"\cresta_jzx100_drift_1797265826197.jpg"
 )
 
 # 4x4 Bayer threshold matrix normalized to [0..1)
@@ -42,23 +42,22 @@ def build_dithered_cresta(width: int, height: int) -> tuple[Image.Image, list[tu
     src = Image.open(RAW_IMAGE_PATH).convert("RGB")
     sw, sh = src.size
 
-    # Crop vertically to a sleek wide frame focusing tightly on the Cresta
-    # Car sits roughly in vertical band 22%..84% of the 16:9 image
-    crop_top = int(sh * 0.21)
+    # Crop vertically to a sleek wide frame focusing tightly on the drifting Cresta + smoke
+    crop_top = int(sh * 0.19)
     crop_bot = int(sh * 0.85)
     cropped = src.crop((0, crop_top, sw, crop_bot))
 
-    # Resize to fit banner slightly shifted right/centered so left HUD text reads cleanly
+    # Resize to fit banner slightly shifted right so smoke flows behind the left terminal box
     target_h = height
     target_w = int(cropped.width * (target_h / cropped.height))
     resized = cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
 
     canvas = Image.new("RGB", (width, height), (0, 0, 0))
-    offset_x = (width - target_w) // 2 + 70
+    offset_x = (width - target_w) // 2 + 55
     canvas.paste(resized, (offset_x, 0))
 
-    # Boost contrast slightly for crisp stipple highlights
-    canvas = ImageEnhance.Contrast(canvas).enhance(1.22)
+    # Boost contrast slightly for crisp stipple highlights & smoke clouds
+    canvas = ImageEnhance.Contrast(canvas).enhance(1.24)
     px = canvas.load()
 
     out = Image.new("RGB", (width, height), BG_RGB)
@@ -73,8 +72,8 @@ def build_dithered_cresta(width: int, height: int) -> tuple[Image.Image, list[tu
         vy = 1.0
         if y < 22:
             vy = y / 22.0
-        elif y > height - 44:
-            vy = max(0.0, (height - 10 - y) / 34.0)
+        elif y > height - 42:
+            vy = max(0.0, (height - 8 - y) / 34.0)
 
         for x in range(0, width, step):
             bx = (x // step) % 4
@@ -88,13 +87,15 @@ def build_dithered_cresta(width: int, height: int) -> tuple[Image.Image, list[tu
             lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
             lum *= vy * vx
 
-            # Detect selective warm amber corner lights vs icy xenon headlights
+            # Selective color detection: amber corners, crimson taillight smoke glow, icy headlights (front only)
             is_amber = (r > 135 and g > 70 and r - b > 65)
-            is_headlight = (lum > 0.72 and b > 175 and not is_amber)
+            is_crimson = (r > 110 and r - g > 48 and r - b > 45 and not is_amber)
+            is_front_zone = x > (offset_x + target_w * 0.56)
+            is_headlight = (is_front_zone and lum > 0.72 and b > 175 and not is_amber and not is_crimson)
 
             thresh = BAYER_4X4[by][bx]
-            # Suppress subtle studio floor bounce away from the car
-            if lum < 0.075:
+            # Suppress subtle studio floor bounce away from car & smoke
+            if lum < 0.068 and not is_crimson:
                 continue
 
             if is_amber:
@@ -104,6 +105,12 @@ def build_dithered_cresta(width: int, height: int) -> tuple[Image.Image, list[tu
                         if x + dx < width and y + dy < height:
                             opx[x + dx, y + dy] = col
                 glow_pixels.append((x, y, col))
+            elif is_crimson and lum > thresh * 0.65:
+                col = (min(255, int(r * 1.15 + 45)), max(32, int(g * 0.65)), max(48, int(b * 0.75)))
+                for dy in range(step):
+                    for dx in range(step):
+                        if x + dx < width and y + dy < height:
+                            opx[x + dx, y + dy] = col
             elif is_headlight:
                 col = (225, 248, 255)
                 for dy in range(step):
@@ -147,16 +154,16 @@ def main():
         frame = base.copy()
         draw = ImageDraw.Draw(frame)
 
-        # Subtle semi-opaque backing inside the wireframe terminal box for legibility
+        # Dark semi-opaque backing inside the wireframe terminal box for crisp legibility over smoke
         for yy in range(box_y0, box_y1):
             for xx in range(box_x0, box_x1):
                 r, g, b = frame.getpixel((xx, yy))
                 frame.putpixel(
                     (xx, yy),
                     (
-                        int(r * 0.30 + BG_RGB[0] * 0.70),
-                        int(g * 0.30 + BG_RGB[1] * 0.70),
-                        int(b * 0.30 + BG_RGB[2] * 0.70),
+                        int(r * 0.16 + BG_RGB[0] * 0.84),
+                        int(g * 0.16 + BG_RGB[1] * 0.84),
+                        int(b * 0.16 + BG_RGB[2] * 0.84),
                     ),
                 )
 
