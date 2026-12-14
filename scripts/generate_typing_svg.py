@@ -10,9 +10,9 @@ def build_typing_svg() -> str:
     width = 680
     height = 42
     lines = [
-        ("1C Developer  •  BSA  •  Python & SQL", "#38bdf8"),
-        ("Exploring Backend, Frontend, DevOps & ML", "#e6edf3"),
-        ("Building Clean Logic & Practical Systems", "#ffa62b"),
+        ("1C Developer  •  BSA Student", "#38bdf8"),
+        ("Learning Python  •  SQL  •  Git", "#e6edf3"),
+        ("Building Real Projects Step by Step", "#ffa62b"),
     ]
 
     # Each line gets an equal slice of total_dur

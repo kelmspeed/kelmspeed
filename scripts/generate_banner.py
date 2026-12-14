@@ -289,8 +289,8 @@ def render_dithered_frame(
 def main():
     out_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets"))
     os.makedirs(out_dir, exist_ok=True)
-    gif_path = os.path.join(out_dir, "banner.gif")
-    png_path = os.path.join(out_dir, "banner.png")
+    gif_path = os.path.join(out_dir, "banner-drift.gif")
+    png_path = os.path.join(out_dir, "banner-drift.png")
     preview_path = os.path.join(out_dir, "_banner_anim_preview.png")
 
     width, height = 1040, 320
