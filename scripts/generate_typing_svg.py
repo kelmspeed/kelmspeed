@@ -12,7 +12,7 @@ def build_typing_svg() -> str:
     lines = [
         ("1C Developer  •  BSA  •  Python & SQL", "#38bdf8"),
         ("Exploring Backend, Frontend, DevOps & ML", "#e6edf3"),
-        ("JZX100 Cresta Mindset — Clean Logic & Boost", "#ffa62b"),
+        ("Building Clean Logic & Practical Systems", "#ffa62b"),
     ]
 
     # Each line gets an equal slice of total_dur

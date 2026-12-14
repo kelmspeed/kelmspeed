@@ -169,28 +169,27 @@ def main():
         draw.ellipse([box_x0 + 23, box_y0 + 8, box_x0 + 30, box_y0 + 15], fill=(255, 166, 43))
         draw.ellipse([box_x0 + 36, box_y0 + 8, box_x0 + 43, box_y0 + 15], fill=(56, 189, 248))
 
-        draw.text((box_x0 + 56, box_y0 + 5), "jzx100-cresta.sh", font=font_tag, fill=(175, 184, 194))
+        draw.text((box_x0 + 56, box_y0 + 5), "~/kelmspeed", font=font_tag, fill=(175, 184, 194))
 
-        # Terminal contents
+        # Terminal contents: nickname & directions only (no car/engine names)
         cursor = "_" if (i // 4) % 2 == 0 else " "
-        draw.text((box_x0 + 16, box_y0 + 40), "$ whoami", font=font_sub, fill=(139, 148, 158))
-        draw.text((box_x0 + 16, box_y0 + 58), "kelmspeed // 1C & BSA", font=font_title, fill=(240, 246, 252))
+        draw.text((box_x0 + 16, box_y0 + 38), "$ whoami", font=font_sub, fill=(139, 148, 158))
+        draw.text((box_x0 + 16, box_y0 + 56), "kelmspeed", font=font_title, fill=(240, 246, 252))
 
-        draw.text((box_x0 + 16, box_y0 + 88), "$ cat chassis.spec", font=font_sub, fill=(139, 148, 158))
-        draw.text((box_x0 + 16, box_y0 + 106), "TOYOTA CRESTA JZX100", font=font_sub, fill=(255, 166, 43))
-        draw.text((box_x0 + 16, box_y0 + 124), "1JZ-GTE  |  TOURER V", font=font_sub, fill=(56, 189, 248))
+        draw.text((box_x0 + 16, box_y0 + 84), "$ cat stack.txt", font=font_sub, fill=(139, 148, 158))
+        draw.text((box_x0 + 16, box_y0 + 102), "1C Developer  |  BSA", font=font_sub, fill=(56, 189, 248))
+        draw.text((box_x0 + 16, box_y0 + 120), "Python • SQL • DevOps • Web • ML", font=font_tag, fill=(255, 166, 43))
 
-        draw.text((box_x0 + 16, box_y0 + 150), f"> ready to build{cursor}", font=font_sub, fill=(230, 237, 243))
+        draw.text((box_x0 + 16, box_y0 + 148), f"> building{cursor}", font=font_sub, fill=(230, 237, 243))
 
         # Subtle moving CRT scanline pulse along bottom edge of frame
         scan_x = int((i / total_frames) * width)
         draw.line([(scan_x, height - 3), (min(width - 1, scan_x + 90), height - 3)], fill=(56, 189, 248), width=1)
         draw.line([(0, height - 1), (width, height - 1)], fill=(33, 38, 45), width=1)
 
-        # Tiny corner crosshair marks on right side (over car area, minimal)
-        draw.line([(width - 42, 22), (width - 24, 22)], fill=(110, 118, 129), width=1)
-        draw.line([(width - 24, 22), (width - 24, 40)], fill=(110, 118, 129), width=1)
-        draw.text((width - 148, 26), "CHASSIS // X100", font=font_tag, fill=(110, 118, 129))
+        # Minimal top-right corner bracket
+        draw.line([(width - 38, 22), (width - 22, 22)], fill=(88, 96, 105), width=1)
+        draw.line([(width - 22, 22), (width - 22, 38)], fill=(88, 96, 105), width=1)
 
         frames.append(frame)
 

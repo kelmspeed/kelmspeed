@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./assets/banner.gif" alt="Toyota Cresta JZX100 // kelmspeed" width="100%" />
+  <img src="./assets/banner.gif" alt="kelmspeed banner" width="100%" />
 </p>
 
 <h1 align="center">Hi 👋, I'm kelmspeed</h1>
 
 <p align="center">
-  <img src="./assets/typing.svg" alt="1C Developer • BSA • Python & SQL • JZX100 Cresta Mindset" />
+  <img src="./assets/typing.svg" alt="1C Developer • BSA • Python & SQL" />
 </p>
 
 <p align="center">
@@ -16,14 +16,14 @@
 
 ### 🚀 About Me
 
-<img align="right" width="380" src="./assets/cresta-ascii.gif" alt="3D Rotating Toyota Cresta JZX100 ASCII Art" />
+<img align="right" width="400" src="./assets/cresta-ascii.gif" alt="Animated ASCII Art" />
 
 Hey! I'm **kelmspeed** — currently studying **1C Development** and **BSA (Business &amp; Systems Analysis)** while building my foundation across software engineering.
 
 - ⚙️ **Core focus:** Learning **1C:Enterprise**, business process modeling, requirements analysis (**BSA**), and relational databases (**SQL**).
 - 🧪 **Exploring:** **Python**, backend &amp; frontend fundamentals, basic **DevOps** workflows, and **Machine Learning** concepts.
-- 🛠️ **Mindset:** Understanding how systems work under the hood — whether it's an enterprise ERP configuration, a database query, or a **1JZ-GTE** inside a **Toyota Cresta JZX100**.
-- 🎯 **Goal:** Build real, practical projects, write clean and maintainable code, and grow into a strong engineer who bridges business logic and technology.
+- 🛠️ **Mindset:** Understanding how systems work under the hood — from enterprise business logic and database queries to clean architecture.
+- 🎯 **Goal:** Build real, practical projects, write clean and maintainable code, and grow into a strong engineer who bridges business needs and technology.
 
 <br clear="right" />
 
@@ -84,6 +84,18 @@ Hey! I'm **kelmspeed** — currently studying **1C Development** and **BSA (Busi
 <p align="center">
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=kelmspeed&bg_color=0d1117&color=e6edf3&line=38bdf8&point=ffa62b&area=true&hide_border=true" alt="kelmspeed Activity Graph" />
 </p>
+
+---
+
+### ⚡ Specs & Interests
+
+```yaml
+profile:
+  age: 18
+  music: "Almost everything — Lil Peep, ONDA ANDAR, GONE.Fludd"
+  preferences: "Minimalism, dark themes, clean systems"
+  hobbies: "Cars, night drives, tech & building projects"
+```
 
 <!-- Optional Contribution Snake: run the "Generate Snake" GitHub Action once, then uncomment below
 <p align="center">

@@ -27,5 +27,5 @@ cd <repo-name>
 ---
 
 <p align="center">
-  <sub>Built by <a href="https://github.com/kelmspeed">kelmspeed</a> • JZX100 Mindset</sub>
+  <sub>Built by <a href="https://github.com/kelmspeed">kelmspeed</a></sub>
 </p>
